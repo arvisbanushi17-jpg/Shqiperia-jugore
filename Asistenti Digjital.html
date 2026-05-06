@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Touristic Assistant</title>
+
+  <style>
+      body {
+          margin: 0;
+          font-family: Arial;
+          background: #0b1220;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+      }
+
+      .chat-container {
+          width: 400px;
+          height: 600px;
+          background: #111827;
+          border-radius: 15px;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+      }
+
+      .chat-header {
+          background: #1f2937;
+          padding: 15px;
+          color: white;
+          text-align: center;
+          font-weight: bold;
+      }
+
+      .chat-box {
+          flex: 1;
+          padding: 10px;
+          overflow-y: auto;
+      }
+
+      .message {
+          margin: 10px 0;
+          padding: 10px;
+          border-radius: 10px;
+          max-width: 80%;
+      }
+
+      .user {
+          background: #2563eb;
+          color: white;
+          margin-left: auto;
+      }
+
+      .bot {
+          background: #374151;
+          color: white;
+      }
+
+      .chat-input {
+          display: flex;
+          border-top: 1px solid #333;
+      }
+
+      .chat-input input {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          outline: none;
+          background: #111827;
+          color: white;
+      }
+
+      .chat-input button {
+          padding: 10px;
+          background: #2563eb;
+          border: none;
+          color: white;
+          cursor: pointer;
+      }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">Asistenti Turistik</div>
+  <div class="chat-box" id="chatBox"></div>
+
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Shkruaj një pyetje...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function addMessage(text, className) {
+    let msg = document.createElement("div");
+    msg.className = "message " + className;
+    msg.innerText = text;
+    document.getElementById("chatBox").appendChild(msg);
+    document.getElementById("chatBox").scrollTop = chatBox.scrollHeight;
+  }
+
+  function getResponse(input) {
+    input = input.toLowerCase();
+
+    // SARANDA
+    if (input.includes("saranda")) {
+      return "Saranda është një qytet bregdetar në jug të Shqipërisë, pranë Ksamilit dhe përballë Corfu.\n\n" +
+        "🏖️ Plazhe: Ksamil, Mirror Beach, Mango Beach\n" +
+        "🌡️ Klima: Mesdhetare, verë 30-35°C\n" +
+        "🍽️ Ushqim: peshk i freskët, fruta deti, tavë kosi\n" +
+        "🏛️ Vende: Butrint, Syri i Kaltër, Kalaja e Lëkurësit\n" +
+        "🎉 Jeta e natës: shumë aktive me klube dhe party";
+    }
+
+    // CAMERIA
+    if (input.includes("çam") || input.includes("cameria")) {
+      return "Çamëria është një krahinë historike shqiptare në rajonin e Epirit (sot në Greqi).\n\n" +
+        "Pas Luftërave Ballkanike mbeti në Greqi dhe pas Luftës së Dytë Botërore shumë çamë u dëbuan.\n" +
+        "Sot lidhet me çështjen çame dhe trashëgiminë kulturore shqiptare.";
+    }
+
+    // KORCA
+    if (input.includes("korç")) {
+      return "Korça është qytet në juglindje të Shqipërisë.\n\n" +
+        "📍 850m mbi nivelin e detit\n" +
+        "📚 Historia: shkolla e parë shqipe (1887)\n" +
+        "🎶 Kultura: serenatat, Festa e Birrës\n" +
+        "🌄 Natyrë: Prespa, Dardha, Voskopojë\n" +
+        "🍲 Ushqim: lakror, gatime tradicionale";
+    }
+
+    // HIMARA
+    if (input.includes("himar")) {
+      return "Himara është një qytet në rivierën shqiptare.\n\n" +
+        "🏖️ Plazhe: Jala, Livadhi\n" +
+        "🏰 Atraksion: Kalaja e Himarës\n" +
+        "🌊 Det i kristaltë dhe klimë mesdhetare";
+    }
+
+    // POGRADEC
+    if (input.includes("pogradec")) {
+      return "Pogradeci ndodhet buzë Liqenit të Ohrit.\n\n" +
+        "🌊 Liqeni: ndër më të vjetrit në Europë\n" +
+        "🐟 Specialitet: korani\n" +
+        "🌿 Klima: e freskët dhe e butë\n" +
+        "🏛️ Histori e lashtë ilire dhe romake";
+    }
+
+    // PERMET
+    if (input.includes("përmet") || input.includes("permet")) {
+      return "Përmeti është qytet në jug të Shqipërisë pranë lumit Vjosa.\n\n" +
+        "🌸 Qyteti i trëndafilave\n" +
+        "♨️ Banjat e Benjës\n" +
+        "🏞️ Kanioni i Langaricës\n" +
+        "🍯 I famshëm për gliko dhe raki\n" +
+        "🎶 Iso-polifonia shqiptare";
+    }
+
+    return "Më pyet për vende si: Saranda, Korça, Himara, Pogradeci, Përmeti ose Çamëria 😊";
+  }
+
+  function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    if (input === "") return;
+
+    addMessage(input, "user");
+    let response = getResponse(input);
+
+    setTimeout(() => {
+      addMessage(response, "bot");
+    }, 500);
+
+    document.getElementById("userInput").value = "";
+  }
+</script>
+
+</body>
+</html>
